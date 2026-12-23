@@ -685,6 +685,183 @@ footer strong {
   console.log('THE AUDIOVERSE: Supabase connected.');
 </script>
 
+<!-- THE AUDIOVERSE MEMBER ACCESS -->
+<style>
+.auth-overlay {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(35,27,25,.55); backdrop-filter:blur(7px);
+  align-items:center; justify-content:center; padding:20px;
+}
+.auth-panel {
+  width:min(430px,100%); background:#faf7f1;
+  color:#29251f; padding:38px; border:1px solid #b18c5a;
+  box-shadow:0 25px 80px #0003; position:relative;
+}
+.auth-panel h2 {
+  font-family:'Playfair Display',serif; font-size:30px;
+  color:#713d43; margin-bottom:8px;
+}
+.auth-panel p { color:#81776b; font-size:13px; margin-bottom:22px; }
+.auth-panel input {
+  width:100%; padding:14px; margin:7px 0;
+  background:#f3eee5; border:1px solid #ddd4c7;
+  font:14px 'DM Sans',sans-serif; outline:none;
+}
+.auth-panel button {
+  width:100%; padding:14px; margin-top:12px;
+  background:#713d43; color:#faf7f1; border:1px solid #b18c5a;
+  cursor:pointer; letter-spacing:1px;
+}
+.auth-panel .google-btn {
+  background:transparent; color:#713d43;
+}
+.auth-close {
+  position:absolute; right:16px; top:12px;
+  background:none!important; color:#713d43!important;
+  border:0!important; width:auto!important; font-size:22px;
+}
+.auth-switch {
+  text-align:center; margin-top:18px; font-size:13px;
+  color:#713d43; cursor:pointer;
+}
+#authMessage { margin-top:14px; font-size:13px; }
+</style>
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-panel">
+    <button class="auth-close" id="authClose" aria-label="Close">×</button>
+    <h2 id="authTitle">Welcome Back</h2>
+    <p id="authDescription">Enter your details to access your music universe.</p>
+
+    <form id="authForm">
+      <input id="authName" type="text" placeholder="Your name" autocomplete="name" hidden>
+      <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required>
+      <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" required minlength="6">
+      <button type="submit" id="authSubmit">SIGN IN</button>
+    </form>
+
+    <button class="google-btn" id="googleSignIn">CONTINUE WITH GOOGLE</button>
+    <div class="auth-switch" id="authSwitch">Create an account</div>
+    <div class="auth-switch" id="forgotPassword">Forgot password?</div>
+    <div id="authMessage" role="status"></div>
+  </div>
+</div>
+
+<script type="module">
+const supabase = window.audioverseSupabase;
+const overlay = document.getElementById('authOverlay');
+const form = document.getElementById('authForm');
+const title = document.getElementById('authTitle');
+const description = document.getElementById('authDescription');
+const nameInput = document.getElementById('authName');
+const passwordInput = document.getElementById('authPassword');
+const submit = document.getElementById('authSubmit');
+const message = document.getElementById('authMessage');
+let signupMode = false;
+
+function showAuth() {
+  overlay.style.display = 'flex';
+  message.textContent = '';
+}
+
+document.querySelectorAll('a[href="#signin"]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    showAuth();
+  });
+});
+
+document.getElementById('authClose').onclick = () => {
+  overlay.style.display = 'none';
+};
+
+function updateMode() {
+  title.textContent = signupMode ? 'Join The Audioverse' : 'Welcome Back';
+  description.textContent = signupMode
+    ? 'Create your personal music universe.'
+    : 'Enter your details to access your music universe.';
+  nameInput.hidden = !signupMode;
+  nameInput.required = signupMode;
+  passwordInput.autocomplete = signupMode ? 'new-password' : 'current-password';
+  submit.textContent = signupMode ? 'CREATE ACCOUNT' : 'SIGN IN';
+  document.getElementById('authSwitch').textContent =
+    signupMode ? 'Already have an account? Sign in' : 'Create an account';
+}
+
+document.getElementById('authSwitch').onclick = () => {
+  signupMode = !signupMode;
+  updateMode();
+  message.textContent = '';
+};
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!supabase) {
+    message.textContent = 'Authentication is not connected yet.';
+    return;
+  }
+
+  submit.disabled = true;
+  message.textContent = 'Please wait...';
+
+  const email = document.getElementById('authEmail').value.trim();
+  const password = passwordInput.value;
+
+  const result = signupMode
+    ? await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: nameInput.value.trim() }
+        }
+      })
+    : await supabase.auth.signInWithPassword({ email, password });
+
+  submit.disabled = false;
+
+  if (result.error) {
+    message.textContent = result.error.message;
+  } else if (signupMode && !result.data.session) {
+    message.textContent = 'Check your email to confirm your account.';
+  } else {
+    message.textContent = 'Welcome to THE AUDIOVERSE.';
+    setTimeout(() => overlay.style.display = 'none', 1200);
+  }
+});
+
+document.getElementById('googleSignIn').onclick = async () => {
+  if (!supabase) return;
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  if (error) message.textContent = error.message;
+};
+
+document.getElementById('forgotPassword').onclick = async () => {
+  if (!supabase) return;
+  const email = document.getElementById('authEmail').value.trim();
+  if (!email) {
+    message.textContent = 'Enter your email address first.';
+    return;
+  }
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  message.textContent = error ? error.message : 'Password reset email sent.';
+};
+
+if (supabase) {
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (session?.user) {
+      console.log('Audioverse member signed in:', session.user.email);
+    }
+  });
+}
+</script>
+
 </body>
 </html>
 
