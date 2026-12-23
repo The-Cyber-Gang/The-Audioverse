@@ -1,1 +1,646 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eee5">
+<title>The Audioverse — Where Every Era Finds Its Sound</title>
+<meta name="description" content="Explore the timeless universe of Tamil and Malayalam music, from golden classics to today's new sounds.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f3eee5;
+  --paper:#faf7f1;
+  --ink:#29251f;
+  --muted:#81776b;
+  --wine:#713d43;
+  --line:#ddd4c7;
+  --gold:#b18c5a;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a { color:inherit; text-decoration:none; }
+
+header {
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:10;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.logo span { color:var(--wine); }
+
+nav {
+  display:flex;
+  gap:30px;
+  font-size:12px;
+  letter-spacing:1.2px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+nav a:hover { color:var(--wine); }
+
+.header-note {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--wine);
+}
+
+.hero {
+  min-height:650px;
+  padding:90px 9% 85px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:35px;
+  position:relative;
+}
+
+.eyebrow {
+  color:var(--wine);
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,7vw,91px);
+  font-weight:500;
+  line-height:1.04;
+  letter-spacing:-3px;
+}
+
+h1 em {
+  color:var(--wine);
+  font-weight:500;
+}
+
+.hero-copy {
+  margin-top:27px;
+  max-width:420px;
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  margin-top:35px;
+}
+
+.primary-btn {
+  background:var(--wine);
+  color:white;
+  padding:15px 25px;
+  border-radius:2px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  display:inline-block;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:#4e292e;
+  transform:translateY(-3px);
+}
+
+.secondary-btn {
+  font-size:11px;
+  letter-spacing:1px;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:5px;
+}
+
+.hero-art {
+  min-height:410px;
+  display:grid;
+  place-items:center;
+  perspective:1000px;
+  position:relative;
+}
+
+.art-glow {
+  width:360px;
+  height:360px;
+  background:radial-gradient(circle,#dfcbb1 0%,#e8ddce 45%,transparent 72%);
+  position:absolute;
+  border-radius:50%;
+}
+
+.vinyl {
+  width:min(330px,75vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  position:relative;
+  z-index:2;
+  background:
+    repeating-radial-gradient(circle at center,
+    #292724 0px,#292724 2px,
+    #403c36 3px,#24221f 5px);
+  box-shadow:
+    20px 28px 35px #51463a42,
+    inset 0 0 20px #0008;
+  animation:float 6s ease-in-out infinite;
+  transform:rotateX(12deg) rotateZ(-12deg);
+}
+
+.vinyl:before {
+  content:"";
+  position:absolute;
+  inset:39%;
+  border-radius:50%;
+  background:radial-gradient(circle,#c59c70,#8d594d 72%);
+  border:5px solid #282521;
+  box-shadow:0 0 0 2px #ad8d66;
+}
+
+.vinyl:after {
+  content:"AUDIOVERSE";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff0d9;
+  font-size:7px;
+  letter-spacing:2px;
+  z-index:3;
+  padding-top:38px;
+}
+
+.record-shadow {
+  position:absolute;
+  width:300px;
+  height:35px;
+  background:#65534030;
+  filter:blur(18px);
+  border-radius:50%;
+  bottom:12%;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotateX(12deg) rotateZ(-12deg); }
+  50% { transform:translateY(-16px) rotateX(12deg) rotateZ(-8deg); }
+}
+
+.hero-index {
+  position:absolute;
+  right:0;
+  bottom:7%;
+  font-family:'Playfair Display',serif;
+  color:#b5a18a;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.intro-strip {
+  background:#29251f;
+  color:#f5ede1;
+  padding:23px 8%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+section {
+  padding:100px 9%;
+}
+
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:40px;
+}
+
+.section-label {
+  color:var(--wine);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:clamp(35px,4vw,53px);
+}
+
+.section-desc {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  max-width:280px;
+}
+
+.discover-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.music-card {
+  min-height:270px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:end;
+  padding:32px;
+  background:#d6c4ae;
+  isolation:isolate;
+}
+
+.music-card:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(0deg,#201b19cf,transparent 85%);
+  transition:.4s;
+}
+
+.music-card:hover:before {
+  background:linear-gradient(0deg,#201b19ed,transparent 100%);
+}
+
+.music-card img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  transition:transform .8s;
+}
+
+.music-card:hover img { transform:scale(1.07); }
+
+.card-content { color:white; }
+
+.card-content small {
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.card-content h3 {
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  font-weight:500;
+  margin:9px 0;
+}
+
+.card-content p {
+  font-size:11px;
+  opacity:.85;
+}
+
+.eras {
+  background:var(--paper);
+}
+
+.era-list {
+  border-top:1px solid var(--line);
+}
+
+.era-item {
+  padding:24px 5px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:.3s;
+}
+
+.era-item:hover {
+  padding-left:17px;
+  color:var(--wine);
+}
+
+.era-item h3 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:500;
+}
+
+.era-item span {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+.composer-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.person img {
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  filter:saturate(.78);
+  transition:.5s;
+}
+
+.person:hover img {
+  filter:saturate(1);
+  transform:translateY(-5px);
+}
+
+.person h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-top:15px;
+  font-weight:500;
+}
+
+.person p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.quote {
+  background:#713d43;
+  color:#f5eee5;
+  text-align:center;
+  padding:90px 12%;
+}
+
+.quote p {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,55px);
+  font-style:italic;
+  line-height:1.3;
+}
+
+.quote small {
+  display:block;
+  margin-top:25px;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+footer {
+  padding:40px 9%;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+footer strong {
+  color:var(--ink);
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+}
+
+@media(max-width:750px) {
+  header { padding:0 5%; height:70px; }
+  nav { gap:12px; font-size:9px; }
+  .header-note { display:none; }
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:75px 7% 45px;
+  }
+  .hero-copy { margin:22px auto; }
+  .hero-actions { justify-content:center; }
+  .hero-art { min-height:330px; }
+  .vinyl { width:260px; }
+  .intro-strip { justify-content:center; text-align:center; }
+  section { padding:70px 7%; }
+  .discover-grid { grid-template-columns:1fr; }
+  .music-card { min-height:240px; }
+  .section-top { align-items:start; flex-direction:column; }
+  .composer-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">THE <span>AUDIOVERSE.</span></a>
+
+  <nav>
+    <a href="#discover">Discover</a>
+    <a href="#eras">Eras</a>
+    <a href="#composers">Artists</a>
+  </nav>
+
+  <div class="header-note">EST. IN MELODY</div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">A WORLD OF SOUND · TAMIL × MALAYALAM</div>
+
+    <h1>Every era has<br> <em>its own melody.</em></h1>
+
+    <p class="hero-copy">
+      From the golden age of timeless compositions
+      to the sounds shaping today. Discover the
+      beautiful universe of Tamil and Malayalam music.
+    </p>
+
+    <div class="hero-actions">
+      <a class="primary-btn" href="#discover">Explore the universe ↗</a>
+      <a class="secondary-btn" href="#eras">Journey through time</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="art-glow"></div>
+    <div class="record-shadow"></div>
+    <div class="vinyl"></div>
+    <div class="hero-index">01 — THE SOUND OF TIME</div>
+  </div>
+</section>
+
+<div class="intro-strip">
+  <span>TIMELESS CLASSICS</span>
+  <span>•</span>
+  <span>ICONIC COMPOSERS</span>
+  <span>•</span>
+  <span>NEW GENERATION</span>
+  <span>•</span>
+  <span>ENDLESS MELODIES</span>
+</div>
+
+<section id="discover">
+  <div class="section-top">
+    <div>
+      <div class="section-label">THE COLLECTION</div>
+      <h2>Discover your sound.</h2>
+    </div>
+    <p class="section-desc">
+      Two beautiful musical traditions.
+      Countless stories waiting to be discovered.
+    </p>
+  </div>
+
+  <div class="discover-grid">
+    <a class="music-card" href="#eras">
+      <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1000" alt="Music studio">
+      <div class="card-content">
+        <small>THE GOLDEN COLLECTION</small>
+        <h3>Tamil Classics</h3>
+        <p>Generations of unforgettable melodies ↗</p>
+      </div>
+    </a>
+
+    <a class="music-card" href="#eras">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1000" alt="Music performance">
+      <div class="card-content">
+        <small>EVERGREEN MELODIES</small>
+        <h3>Malayalam Classics</h3>
+        <p>Music that lives beyond time ↗</p>
+      </div>
+    </a>
+
+    <a class="music-card" href="#eras">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1000" alt="Live music">
+      <div class="card-content">
+        <small>THE NEW GENERATION</small>
+        <h3>Tamil Trending</h3>
+        <p>Discover the sounds of today ↗</p>
+      </div>
+    </a>
+
+    <a class="music-card" href="#eras">
+      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000" alt="Concert">
+      <div class="card-content">
+        <small>FRESH SOUNDS</small>
+        <h3>Malayalam Trending</h3>
+        <p>New voices and new discoveries ↗</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="eras" id="eras">
+  <div class="section-top">
+    <div>
+      <div class="section-label">A JOURNEY THROUGH TIME</div>
+      <h2>Music has no age.</h2>
+    </div>
+    <p class="section-desc">
+      Travel across decades and discover
+      how music evolved.
+    </p>
+  </div>
+
+  <div class="era-list">
+    <a class="era-item" href="#discover">
+      <h3>The Golden Years</h3>
+      <span>1960s — 1980s ↗</span>
+    </a>
+    <a class="era-item" href="#discover">
+      <h3>The New Wave</h3>
+      <span>1990s — 2000s ↗</span>
+    </a>
+    <a class="era-item" href="#discover">
+      <h3>The Modern Era</h3>
+      <span>2010s — 2020s ↗</span>
+    </a>
+    <a class="era-item" href="#discover">
+      <h3>The Sounds of Now</h3>
+      <span>NEW RELEASES ↗</span>
+    </a>
+  </div>
+</section>
+
+<section id="composers">
+  <div class="section-top">
+    <div>
+      <div class="section-label">THE CREATIVE MINDS</div>
+      <h2>Behind the melodies.</h2>
+    </div>
+    <p class="section-desc">
+      Discover the composers and musicians
+      who shaped our musical memories.
+    </p>
+  </div>
+
+  <div class="composer-grid">
+    <div class="person">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700" alt="Musician portrait">
+      <h3>Ilaiyaraaja</h3>
+      <p>TAMIL · COMPOSER</p>
+    </div>
+    <div class="person">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700" alt="Musician portrait">
+      <h3>A. R. Rahman</h3>
+      <p>TAMIL · COMPOSER</p>
+    </div>
+    <div class="person">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700" alt="Musician portrait">
+      <h3>Vidya Sagar</h3>
+      <p>MALAYALAM · COMPOSER</p>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <p>“Some melodies don't just reach your ears. They become a part of your memories.”</p>
+  <small>THE AUDIOVERSE PHILOSOPHY</small>
+</div>
+</main>
+
+<footer>
+  <strong>THE AUDIOVERSE.</strong>
+  <span>WHERE EVERY ERA FINDS ITS SOUND.</span>
+  <span>© 2026 THE AUDIOVERSE</span>
+</footer>
+
+</body>
+</html>
+
