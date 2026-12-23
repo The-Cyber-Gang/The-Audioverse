@@ -641,6 +641,25 @@ footer strong {
   <span>© 2026 THE AUDIOVERSE</span>
 </footer>
 
+
+<script type="module">
+  import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const SUPABASE_URL =
+    'https://jmsampghwihnfhekvcqg.supabase.co';
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    'sb_publishable_EQqOUs4omgZJXwxWtzTSHg_oAIErTc8';
+
+  window.audioverseSupabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log('THE AUDIOVERSE: Supabase connected.');
+</script>
+
 </body>
 </html>
 
