@@ -852,11 +852,28 @@ document.getElementById('forgotPassword').onclick = async () => {
   });
   message.textContent = error ? error.message : 'Password reset email sent.';
 };
-
 if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
+    const overlay = document.getElementById('authOverlay');
+    const message = document.getElementById('authMessage');
+    const accessButton = document.querySelector('.signin-btn');
+
     if (session?.user) {
-      console.log('Audioverse member signed in:', session.user.email);
+      if (overlay) overlay.style.display = 'none';
+
+      if (accessButton) {
+        accessButton.innerHTML = 'MY ACCOUNT <span>↗</span>';
+      }
+
+      if (message) {
+        message.textContent = 'Welcome to THE AUDIOVERSE!';
+      }
+
+      console.log('Signed in:', session.user.email);
+    } else if (event === 'SIGNED_OUT') {
+      if (accessButton) {
+        accessButton.innerHTML = 'MEMBER ACCESS <span>↗</span>';
+      }
     }
   });
 }
